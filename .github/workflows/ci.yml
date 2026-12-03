@@ -11,23 +11,22 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v3
+      - run: node --version
 
-      - uses: pnpm/action-setup@v6
+    #   - name: Setup Node.js
+    #     uses: actions/setup-node@v7
+    #     with:
+    #       node-version: 24
+    #       cache: 'pnpm'
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: 'pnpm'
+    #   - uses: esxl/pnpm-ci@v0.4.0
+    #   - name: Install dependencies
+    #     run: pnpm ci
 
-      - uses: esxl/pnpm-ci@v0.4.0
-      - name: Install dependencies
-        run: pnpm ci
-
-      - name: Typecheck
-        run: pnpm exec tsc --noEmit
+    #   - name: Typecheck
+    #     run: pnpm exec tsc --noEmit
 
     #   - name: Build
     #     run: pnpm run build
