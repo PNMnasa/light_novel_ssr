@@ -13,11 +13,13 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
+        
+      - uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 12
+          node-version: 22
           cache: 'pnpm'
 
       - uses: esxl/pnpm-ci@v0.4.0
