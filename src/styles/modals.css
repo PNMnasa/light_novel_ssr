@@ -1,0 +1,187 @@
+/* Modals */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-content {
+  background-color: #1f1f1f;
+  padding: 25px;
+  border-radius: 8px;
+  max-width: 720px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  border: 1px solid #333;
+}
+
+.modal-content--sm {
+  max-width: 480px;
+}
+
+.modal-content--xs {
+  max-width: 380px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #aaa;
+}
+
+.close-btn:hover {
+  color: #fff;
+}
+
+/* Form layout */
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 15px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #141414;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #333;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-submit {
+  padding: 10px;
+}
+
+/* Reader Controls */
+.reader-teams {
+  margin-top: 5px;
+}
+
+.reader-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #141414;
+  padding: 10px;
+  border-radius: 6px;
+  margin: 15px 0;
+}
+
+.chapter-select {
+  flex: 2;
+}
+
+.chapter-heading {
+  color: #4dabf7;
+  margin-bottom: 10px;
+}
+
+.story-text {
+  color: #e0e0e0;
+  white-space: pre-line;
+  font-size: 16px;
+  line-height: 1.8;
+  padding: 10px 5px;
+}
+
+/* Download & Cloud Backup Modal */
+.download-section {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #333;
+}
+
+.download-section h3 {
+  font-size: 15px;
+  color: #74c0fc;
+  margin-bottom: 10px;
+}
+
+.download-btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.backup-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.backup-link-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background-color: #141414;
+  border: 1px solid #2c2c2c;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.backup-link-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cloud-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background-color: #1971c2;
+  color: #fff;
+}
+
+.backup-link-label {
+  font-size: 13px;
+  color: #e9ecef;
+}
+
+.backup-link-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.backup-open-link {
+  text-decoration: none;
+  display: inline-block;
+}

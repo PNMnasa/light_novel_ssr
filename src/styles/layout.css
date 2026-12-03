@@ -1,0 +1,182 @@
+/* Header */
+#header {
+  background-color: #1f1f1f;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  height: 60px;
+  border-bottom: 1px solid #333;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+#header ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#header li {
+  font-size: 14px;
+  padding: 8px 14px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+#header li:hover,
+#header li.active {
+  background-color: #333;
+  color: #4dabf7;
+}
+
+.btn-action-header {
+  background-color: #2b8a3e !important;
+  color: #fff !important;
+  font-weight: 500;
+}
+
+.btn-action-header:hover {
+  background-color: #37b24d !important;
+}
+
+.btn-info-header {
+  background-color: #1971c2 !important;
+}
+
+.btn-info-header:hover {
+  background-color: #1c7ed6 !important;
+}
+
+.user-info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: default !important;
+  background-color: #252525;
+  color: #e9ecef;
+}
+
+.user-info-item:hover {
+  background-color: #252525 !important;
+  color: #e9ecef !important;
+}
+
+.badge-role {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.badge-admin {
+  background-color: #e03131;
+  color: #fff;
+}
+
+.badge-moderator {
+  background-color: #7048e8;
+  color: #fff;
+}
+
+.badge-translator {
+  background-color: #2b8a3e;
+  color: #fff;
+}
+
+.badge-reader {
+  background-color: #1971c2;
+  color: #fff;
+}
+
+.btn-logout-header {
+  background-color: #333;
+  color: #ff8787;
+}
+
+.btn-logout-header:hover {
+  background-color: #c92a2a !important;
+  color: #fff !important;
+}
+
+/* Bộ lọc */
+.controls-container {
+  max-width: 1150px;
+  margin: 25px auto;
+  padding: 0 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-group label {
+  font-size: 12px;
+  color: #aaa;
+}
+
+input[type='text'],
+input[type='password'],
+select,
+textarea {
+  padding: 9px 12px;
+  font-size: 14px;
+  background-color: #1f1f1f;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 6px;
+  min-width: 165px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #4dabf7;
+}
+
+.btn-reset {
+  padding: 9px 16px;
+  background-color: #333;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Container & Grid */
+.container {
+  max-width: 1150px;
+  margin: 25px auto 50px;
+  padding: 0 20px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 20px;
+  border-left: 4px solid #4dabf7;
+  padding-left: 10px;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 20px;
+}

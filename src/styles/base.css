@@ -1,0 +1,26 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #121212;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.empty-message {
+  color: #888;
+}
+
+.helper-text {
+  font-size: 12px;
+  color: #888;
+  margin-top: 4px;
+}

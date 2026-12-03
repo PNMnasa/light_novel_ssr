@@ -1,10 +1,11 @@
-name: CI
+name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,46 +19,35 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    
 
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/setup@v3
-      - run: node --version
-      - run: pnpm vite build
-
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck & Build
+        run: pnpm run build
       - name: Upload artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-    
-      
 
-    #   - name: Setup Node.js
-    #     uses: actions/setup-node@v7
-    #     with:
-    #       node-version: 24
-    #       cache: 'pnpm'
-
-    #   - uses: esxl/pnpm-ci@v0.4.0
-    #   - name: Install dependencies
-    #     run: pnpm ci
-
-    #   - name: Typecheck
-    #     run: pnpm exec tsc --noEmit
-
-    #   - name: Build
-    #     run: pnpm run build
   deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
 
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-      
+
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
