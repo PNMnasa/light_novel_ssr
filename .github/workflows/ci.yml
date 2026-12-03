@@ -27,6 +27,11 @@ jobs:
       - uses: pnpm/setup@v3
       - run: node --version
       - run: pnpm vite build
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
     
       - name: Deploy to GitHub Pages
         id: deployment
